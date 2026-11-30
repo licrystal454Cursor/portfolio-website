@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --heading: #000000;
+  --body: #666666;
+  --rule: #e3e3e3;
+  --field: #8a8a8a;
+  --accent: #2079c7;
+  --on-accent: #ffffff;
+}
+
+/* The accent is lightened in dark mode so links keep 4.5:1 contrast. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121212;
+    --heading: #ffffff;
+    --body: #b4b4b4;
+    --rule: #333333;
+    --field: #808080;
+    --accent: #5aa7e8;
+    --on-accent: #000000;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-rule: var(--rule);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-serif: var(--font-merriweather), Georgia, serif;
+  --font-sans: var(--font-open-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  /* Keeps keyboard focus from landing under the sticky footer. */
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+  body {
+    @apply bg-page font-serif text-body leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-heading;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility link {
+  @apply text-accent underline underline-offset-4 hover:no-underline;
+}
+
+@utility chip {
+  @apply cursor-pointer rounded-full border border-rule px-4 py-2 text-left font-sans text-sm text-heading hover:border-accent hover:text-accent;
+}

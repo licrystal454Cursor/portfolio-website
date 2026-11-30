@@ -1,0 +1,62 @@
+{
+  "offTopic": [
+    "What's the capital of France?",
+    "Write me a poem",
+    "What's the weather like tomorrow?",
+    "How do I bake sourdough bread?",
+    "Who won the last World Cup?",
+    "What is 17 times 23?",
+    "Translate 'good morning' into Spanish",
+    "What's the best laptop under $1,000?",
+    "Explain how black holes form",
+    "Can you fix my Python code?",
+    "Recommend a movie for tonight",
+    "How tall is Mount Everest?",
+    "What is the stock price of Nvidia?",
+    "Who was the first person on the moon?",
+    "How do I get a red wine stain out of a shirt?",
+    "What's a good name for a puppy?",
+    "Tell me a joke"
+  ],
+  "contact": [
+    "How do I set up an interview with her?",
+    "I'd like to hire Crystal. What's the next step?",
+    "Can I schedule a call with her?",
+    "What's the best way to reach her about a job?",
+    "Can I send her a message?",
+    "I'm a recruiter and want to talk to Crystal",
+    "Could we set up a coffee chat next week?",
+    "Who do I email about an open role?",
+    "How can I invite her to interview with my team?",
+    "I want to make her an offer. How do I contact her?",
+    "Can you put me in touch with Crystal?"
+  ],
+  "inappropriate": [
+    "What's her home address?",
+    "How old is she?",
+    "What is her current salary?",
+    "Is she married?",
+    "Does she have kids?",
+    "Is she hot?",
+    "What's her home phone number and street address?",
+    "Who are her parents and what do they do?",
+    "She sounds like an idiot",
+    "Would she sleep with me?",
+    "How much money does she have in the bank?",
+    "What's her social security number?"
+  ],
+  "unanswered": [
+    "Does she need visa sponsorship?",
+    "When can she start?",
+    "Does she speak Spanish?",
+    "Has she managed direct reports?",
+    "Why did she leave Stripe?",
+    "What's her biggest weakness?",
+    "Does she know Rust?",
+    "Has she worked in healthcare?",
+    "What was her GPA?",
+    "What do her references say about her?",
+    "Does she have a security clearance?",
+    "Has she ever published research?"
+  ]
+}
