@@ -112,4 +112,4 @@ npm run dev
 
 Import the repo into Vercel and set `TYPESAFE_API_KEY` and `CONTACT_EMAIL` in the project settings.
 The build fails if `CONTACT_EMAIL` is missing. Add `public/resume.pdf` before building: resume links
-stay hidden until it exists. Set `GITHUB_URL` in `lib/config.ts` to link the repo from the site.
+stay hidden until it exists. `GITHUB_URL` in `lib/config.ts` is the repo link on the site.

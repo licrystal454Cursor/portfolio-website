@@ -37,5 +37,5 @@ export const SUGGESTION_CARD_IDS = [
 export const OFF_TOPIC_SUGGESTIONS = 3;
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/crystal-li-a019ab239/";
-/** Set once the repository is public. The link is hidden while this is empty. */
-export const GITHUB_URL = "";
+/** The link is hidden while this is empty. */
+export const GITHUB_URL = "https://github.com/licrystal454Cursor/portfolio-website";
