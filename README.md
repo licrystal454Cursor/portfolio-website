@@ -45,8 +45,7 @@ There are no analytics, and questions are not logged.
 A retro desktop. Replies print as JSON, and one square per card is filled in by its real probability.
 
 Each card's short label and emphasized phrases are in
-[`content/highlights.json`](content/highlights.json). The results in the Numbers window are in
-[`components/folders.ts`](components/folders.ts).
+[`content/highlights.json`](content/highlights.json).
 
 ## Add a card
 

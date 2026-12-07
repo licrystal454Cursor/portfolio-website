@@ -42,7 +42,6 @@ export function getSiteProps(): SiteProps {
     suggestions,
     contactEmail: getContactEmail(),
     intro: firstSentence(getCard("intro").body),
-    hasResume: hasResume(),
   };
 }
 

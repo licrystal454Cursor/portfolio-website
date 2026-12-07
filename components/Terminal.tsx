@@ -6,7 +6,7 @@ import { label } from "@/lib/highlights";
 import type { PublicCard, SiteProps } from "@/lib/types";
 import { AskForm } from "./AskForm";
 import { AnswerJson, questionList } from "./AnswerJson";
-import { FOLDER, NUMBERS, fileName } from "./folders";
+import { FOLDER, fileName } from "./folders";
 import { Json, Text } from "./Json";
 import { RateLimited, REASONS } from "./messages";
 import { PixelName } from "./PixelName";
@@ -16,7 +16,7 @@ import { Window } from "./Window";
 
 const SUGGESTIONS_SHOWN = 4;
 
-export function Terminal({ cards, suggestions, contactEmail, intro, hasResume }: SiteProps) {
+export function Terminal({ cards, suggestions, contactEmail, intro }: SiteProps) {
   const { question, setQuestion, view, ask, open, reset } = useAsk({ loadingMs: 500, choosingMs: 800 });
   const prompt = useRef<HTMLElement>(null);
   const current = view.status === "done" ? view.result.cardIds : [];
@@ -112,23 +112,6 @@ export function Terminal({ cards, suggestions, contactEmail, intro, hasResume }:
           <p aria-live="polite">{verdict(view, cards)}</p>
         </Window>
 
-        <Window title="Numbers" className="numbers">
-          <dl>
-            {NUMBERS.map(({ company, figure, caption }) => (
-              <div key={company}>
-                <dt>{figure}</dt>
-                <dd>
-                  {caption} <i>{company}</i>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {hasResume && (
-            <a className="numbers-more" href="/resume.pdf">
-              More in resume.pdf
-            </a>
-          )}
-        </Window>
       </div>
     </main>
   );

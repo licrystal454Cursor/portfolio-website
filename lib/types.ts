@@ -63,6 +63,4 @@ export type SiteProps = {
   suggestions: string[];
   contactEmail: string | null;
   intro: string;
-  /** Whether public/resume.pdf exists. */
-  hasResume: boolean;
 };

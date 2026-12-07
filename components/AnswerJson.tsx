@@ -8,7 +8,7 @@ import { folded, Json, list, object, Text, type Entry } from "./Json";
 import { Message, REASONS } from "./messages";
 import { RichText } from "./RichText";
 
-type Props = Omit<SiteProps, "intro" | "hasResume"> & {
+type Props = Omit<SiteProps, "intro"> & {
   result: RouteResult;
   /** Empty when the visitor opened a card rather than asking. */
   question: string;

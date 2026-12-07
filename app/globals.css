@@ -80,8 +80,7 @@ body {
   .windows {
     display: grid;
     grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 21rem);
-    grid-template-areas: "files prompt pick" "files prompt numbers";
-    grid-template-rows: auto 1fr;
+    grid-template-areas: "files prompt pick";
     align-items: start;
     gap: 1.25rem;
     margin-top: 1.25rem;
@@ -131,11 +130,6 @@ body {
     grid-area: pick;
     margin-top: 1.75rem;
   }
-  .numbers {
-    grid-area: numbers;
-    background: var(--orange);
-  }
-
   .ask-form {
     display: flex;
     align-items: center;
@@ -339,37 +333,13 @@ body {
     min-height: 4.4rem;
     font-size: 0.9rem;
   }
-
-  .numbers dl > div {
-    padding: 0.6rem 0.75rem;
-    & + div {
-      border-top: 1px solid;
-    }
-  }
-  .numbers-more {
-    display: block;
-    border-top: 1px solid;
-    padding: 0.6rem 0.75rem;
-    font-weight: 600;
-    text-decoration: underline;
-  }
-  .numbers dt {
-    font: 400 3rem/0.9 var(--font-pixel), monospace;
-  }
-  .numbers dd {
-    font-size: 0.9rem;
-    i {
-      font-style: normal;
-      font-weight: 600;
-    }
-  }
 }
 
 @media (max-width: 1180px) {
   body .windows {
     grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
-    grid-template-areas: "prompt pick" "prompt files" "prompt numbers";
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "prompt pick" "prompt files";
+    grid-template-rows: auto 1fr;
   }
   body .files {
     margin-top: 0;
@@ -381,7 +351,7 @@ body {
     font-size: 0.94rem;
     .windows {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "prompt" "pick" "files" "numbers";
+      grid-template-areas: "prompt" "pick" "files";
       margin-top: 1rem;
     }
     .pick {
