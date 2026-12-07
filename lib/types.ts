@@ -1,5 +1,8 @@
 export type CardLink = { label: string; href: string };
 
+/** A picture shown with a card. src is a path in public/, such as "/images/meme.png". */
+export type CardImage = { src: string; alt: string };
+
 export type Card = {
   id: string;
   title: string;
@@ -10,12 +13,14 @@ export type Card = {
   tags: string[];
   exampleQuestions: string[];
   links: CardLink[];
+  /** Optional. A card with an image can leave body empty. */
+  image?: CardImage;
   /** "todo" cards are shown in development only. */
   status?: "todo";
 };
 
 /** The part of a card that is sent to the browser. */
-export type PublicCard = Pick<Card, "id" | "title" | "body" | "links" | "status"> & {
+export type PublicCard = Pick<Card, "id" | "title" | "body" | "links" | "image" | "status"> & {
   /** A reminder for Crystal, shown in development only. */
   note?: string;
 };
@@ -38,7 +43,7 @@ export type Decision = {
   outcome: Outcome;
   /** Cards shown in full, in order. */
   cardIds: string[];
-  /** Cards offered as expandable chips. */
+  /** Cards offered as expandable extras. */
   relatedIds: string[];
 };
 
@@ -50,4 +55,14 @@ export type RouteResult = Decision & {
     latencyMs: number;
     inputTokens: number | null;
   } | null;
+};
+
+/** Everything the page needs to answer questions. */
+export type SiteProps = {
+  cards: PublicCard[];
+  suggestions: string[];
+  contactEmail: string | null;
+  intro: string;
+  /** Whether public/resume.pdf exists. */
+  hasResume: boolean;
 };

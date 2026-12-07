@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Merriweather, Open_Sans } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { IBM_Plex_Mono, Press_Start_2P, VT323 } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const merriweather = Merriweather({
-  variable: "--font-merriweather",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-const openSans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin"] });
+const arcade = Press_Start_2P({ variable: "--font-arcade", subsets: ["latin"], weight: "400" });
+const pixel = VT323({ variable: "--font-pixel", subsets: ["latin"], weight: "400" });
+const plex = IBM_Plex_Mono({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
   title: "Crystal Li",
@@ -17,10 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${merriweather.variable} ${openSans.variable}`}>
-      <body className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4">
+    <html lang="en">
+      <body className={`${arcade.variable} ${pixel.variable} ${plex.variable}`}>
+        <SiteHeader />
         {children}
-        <Footer />
       </body>
     </html>
   );

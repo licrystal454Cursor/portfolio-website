@@ -25,14 +25,12 @@ export const MAX_QUESTION_LENGTH = 500;
 export const RATE_LIMIT = { max: 20, windowMs: 60_000 };
 export const MAX_RELATED = 2;
 
-/** Cards whose first example question becomes a suggestion chip, in display order. */
+/** Cards whose first example question becomes a suggestion, in display order. */
 export const SUGGESTION_CARD_IDS = [
-  "coreweave-poc-process",
-  "stripe-ubb-onboarding",
+  "accomplishments",
   "what-shes-looking-for",
-  "coreweave-feedback-dashboard",
-  "act-vs-raise",
-  "coda-engineering",
+  "logistics",
+  "how-this-site-works",
 ];
 export const OFF_TOPIC_SUGGESTIONS = 3;
 

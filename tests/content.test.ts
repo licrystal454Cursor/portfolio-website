@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "vitest";
 import extra from "@/content/eval-extra.json";
 import { allCards, CONTACT_CARD_ID, finishedCards, visibleCards } from "@/lib/cards";
@@ -18,9 +20,11 @@ test("every card can be matched and evaluated", () => {
   }
 });
 
-test("finished cards have a body with no leftover notes to Crystal", () => {
+test("finished cards have a body or an image, with no leftover notes to Crystal", () => {
   for (const card of finishedCards) {
-    expect(card.body, card.id).toBeTruthy();
+    expect(card.body || card.image?.src, card.id).toBeTruthy();
+    if (card.image) expect(existsSync(join("public", card.image.src)), card.image.src).toBe(true);
+    if (card.image) expect(card.image.alt, card.id).toBeTruthy();
     expect(card.body, card.id).not.toMatch(/TODO|\(Crystal:/);
   }
 });

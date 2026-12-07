@@ -1,0 +1,10 @@
+{
+  "intro": { "label": "Who I am", "phrases": ["Software Engineer turned Operations IC"] },
+  "accomplishments": { "label": "What I've done", "phrases": ["23 miles around Lake Geneva with 0 training"] },
+  "what-shes-looking-for": { "label": "What I want", "phrases": ["15 jobs instead of the other way around", "experimentation is encouraged"] },
+  "logistics": { "label": "Location", "phrases": ["willing to relocate to San Francisco or New York"] },
+  "education": { "label": "Education", "phrases": ["Georgia Tech"] },
+  "contact": { "label": "Contact", "phrases": [] },
+  "how-this-site-works": { "label": "This site", "phrases": ["Every answer on this site was written by me", "this site can't make anything up about me"] },
+  "favorite-meme": { "label": "Fave meme", "phrases": [] }
+}

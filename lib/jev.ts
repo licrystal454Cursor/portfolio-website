@@ -12,8 +12,11 @@ const CONTEXT =
   "The state is a question typed by a visitor to Crystal Li's portfolio website. " +
   "'She', 'her' and 'you' mean Crystal.";
 
-/** Jev doesn't need the real address, only to know that the card gives it. */
-const noteText = (card: Card) => card.body.replace("{CONTACT_EMAIL}", "(Crystal's email address)");
+/** Jev doesn't need the real address, only to know that the card gives it. Images are described. */
+const noteText = (card: Card) =>
+  [card.body.replace("{CONTACT_EMAIL}", "(Crystal's email address)"), card.image && `An image: ${card.image.alt}`]
+    .filter(Boolean)
+    .join(" ");
 
 /** Asks Jev which card fits, plus four yes/no questions, in a single request. */
 export async function askJev(question: string, cards: Card[]) {
@@ -28,11 +31,11 @@ export async function askJev(question: string, cards: Card[]) {
         ),
         aboutCrystal: noul(
           `${CONTEXT} Visitors often type short fragments and leave Crystal's name out. ` +
-            "A fragment about work, skills, jobs, education or logistics is asking about Crystal. " +
+            "A fragment about work, skills, jobs, education, logistics, hobbies or favorite things is asking about Crystal. " +
             "Could a recruiter plausibly be asking this to learn about Crystal, or about this website?",
           {
             true:
-              "Learning about Crystal's background, work, skills, preferences or how to reach her, " +
+              "Learning about Crystal's background, work, skills, preferences, hobbies, favorite things or how to reach her, " +
               "or how this website and Jev, the model behind it, work",
             false:
               "Asks for general facts, news, prices, advice, how-to help or writing, " +

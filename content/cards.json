@@ -2,16 +2,16 @@
   {
     "id": "intro",
     "title": "Who Crystal is",
-    "summary": "A general overview of who Crystal is and her career path across companies; a 'tell me about yourself' answer.",
-    "body": "I'm an operations IC with a background as a software engineer: a generalist with a commercial instinct and a bias for action. I've worked as a software engineer at Coda, a Solutions Architect and in Technical Operations at Stripe, and in Revenue Operations at CoreWeave. I like roles where there are more problems than people.",
+    "summary": "A general overview of who Crystal is and what motivates her at work - a 'tell me about yourself' answer.",
+    "body": "Software Engineer turned Operations IC with a chronic case of the helper gene and on a mission to finetune 'bias for action' and 'making great decisions slowly'",
     "tags": [
       "overview",
       "career"
     ],
     "exampleQuestions": [
       "Who is Crystal?",
-      "Can you give me a quick overview of her background?",
-      "Where has she worked?"
+      "What drives her?",
+      "What are her work philosophies?"
     ],
     "links": [
       {
@@ -21,88 +21,18 @@
     ]
   },
   {
-    "id": "coreweave-poc-process",
-    "title": "Consolidating CoreWeave's POC request process",
-    "summary": "How she merged three proof of concept request processes into one at CoreWeave, cutting approval time and raising the POC win rate.",
-    "body": "Within my first 90 days at CoreWeave I consolidated three separate proof of concept request processes into one. We had acquired a couple of companies but hadn't integrated each team's request process, so AEs were spending days finding the right one and leadership had no single source of truth for POC win/loss rates. I designed one process that let each team keep its nuance while standardizing the rest, and built dashboards so leadership could monitor POC health. It cut POC approval time by more than 70% and raised our POC win rate by 42%.",
+    "id": "accomplishments",
+    "title": "What have I done?",
+    "summary": "What she has accomplished: her results at CoreWeave, Stripe and Coda, detailed in her resume, and her proudest accomplishments outside of work.",
+    "body": "For a detailed view of my work accomplishments please see my resume. Outside of work my greatest accomplishment was running 23 miles around Lake Geneva with 0 training and half a can of sparkling water. 2nd to that was sliding down a 445ft cliff over 1 mile on my butt in snow.",
     "tags": [
-      "coreweave",
-      "process",
-      "poc"
+      "overview",
+      "career"
     ],
     "exampleQuestions": [
-      "What did she accomplish in her first 90 days at CoreWeave?",
-      "Has she ever fixed a broken internal process across multiple teams?",
-      "How did she improve the POC win rate?"
-    ],
-    "links": []
-  },
-  {
-    "id": "coreweave-automation",
-    "title": "Deal channel automation at CoreWeave",
-    "summary": "Automating Slack deal channel creation and capacity delivery reminders at CoreWeave, which reduced support tickets.",
-    "body": "I automated Slack deal channel creation at CoreWeave, which made automated capacity delivery reminders possible and reduced support ticket volume by 13%.",
-    "tags": [
-      "coreweave",
-      "automation",
-      "slack"
-    ],
-    "exampleQuestions": [
-      "What has she automated?",
-      "Has she built any Slack automations?",
-      "How did she reduce support ticket volume?"
-    ],
-    "links": []
-  },
-  {
-    "id": "coreweave-feedback-dashboard",
-    "title": "Agentic product feedback dashboard",
-    "summary": "An AI agent-powered dashboard that surfaces product trends from customer feedback and calls for the product team.",
-    "body": "I launched an agentic product feedback dashboard at CoreWeave so the product team could find early signals about product trends and differentiation from customer feedback and calls.",
-    "tags": [
-      "coreweave",
-      "ai",
-      "product"
-    ],
-    "exampleQuestions": [
-      "Has she built anything with AI agents?",
-      "How does she get customer feedback to product teams?",
-      "Tell me about the agentic dashboard"
-    ],
-    "links": []
-  },
-  {
-    "id": "coreweave-dashboards",
-    "title": "Win/loss dashboards",
-    "summary": "Win/loss reporting dashboards for the Field Engineering team covering the health of their POC pipeline.",
-    "body": "I built win/loss dashboards that gave the Field Engineering team visibility into the operational health of their proof of concept pipeline and the product trends in the field.",
-    "tags": [
-      "coreweave",
-      "dashboards",
-      "analytics"
-    ],
-    "exampleQuestions": [
-      "Has she built win/loss reporting?",
-      "What reporting did she build for Field Engineering?",
-      "How did she give teams visibility into their pipeline?"
-    ],
-    "links": []
-  },
-  {
-    "id": "stripe-ubb-onboarding",
-    "title": "Scaling onboarding for Stripe's Usage-Based Billing",
-    "summary": "Building the onboarding playbook, integration guides and product feedback loop for new Usage-Based Billing customers on Stripe's AI team.",
-    "body": "On Stripe's AI team I helped bring Usage-Based Billing out of beta. Even a basic subscription took 20+ chained API calls, and there was no onboarding playbook; we were sending customers Google Docs. I learned the product inside out, then built integration guides in our public docs, an onboarding checklist of missing features with workarounds, and a weekly feedback loop with the product team. We went from 5+ incidents a week to one or two, and from onboarding one or two customers a week to 10+. We moved into private preview and doubled the revenue we were processing.",
-    "tags": [
-      "stripe",
-      "onboarding",
-      "playbooks",
-      "customers"
-    ],
-    "exampleQuestions": [
-      "Tell me about a playbook she built from scratch",
-      "How has she scaled customer onboarding?",
-      "What did she do for Usage-Based Billing?"
+      "What has she accomplished?",
+      "What did she achieve at CoreWeave?",
+      "What is her proudest accomplishment?"
     ],
     "links": [
       {
@@ -110,68 +40,12 @@
         "href": "/resume.pdf"
       }
     ]
-  },
-  {
-    "id": "stripe-link-activation",
-    "title": "Reactivating stalled Stripe Link users",
-    "summary": "Activating stalled users of Stripe's Link product, and the revenue and processing volume that resulted.",
-    "body": "I ran onboarding and activation for users who had been stalled for more than 3 months on Stripe's Link product, driving $1.5M+ in revenue and enabling $2.3B+ in processing volume.",
-    "tags": [
-      "stripe",
-      "activation",
-      "revenue"
-    ],
-    "exampleQuestions": [
-      "Has she re-engaged stalled customers?",
-      "What did she do on Stripe Link?",
-      "Has she worked on user activation?"
-    ],
-    "links": []
-  },
-  {
-    "id": "stripe-solutions-architect",
-    "title": "Solutions Architect at Stripe",
-    "summary": "Her Solutions Architect work at Stripe: proofs of concept and technical strategy with AEs for strategic commercial customers.",
-    "body": "As a Solutions Architect I designed proofs of concept and led technical solution strategy discussions with AEs for Stripe's most strategic commercial customers, contributing to $3.2M in ARR. I also built and deployed a proof of concept to showcase surcharging and Stripe's checkout surfaces for SAs and customers.",
-    "tags": [
-      "stripe",
-      "presales",
-      "customers"
-    ],
-    "exampleQuestions": [
-      "What did she do as a Solutions Architect?",
-      "Has she worked with strategic customers?",
-      "Does she have presales experience working with AEs?"
-    ],
-    "links": [
-      {
-        "label": "Stripe checkout proof of concept",
-        "href": "https://stripeshopocs.vercel.app/"
-      }
-    ]
-  },
-  {
-    "id": "coda-engineering",
-    "title": "Software engineering at Coda",
-    "summary": "Her software engineering job at Coda: frontend for custom domain publishing, OpenAPI infrastructure, growth and analytics features.",
-    "body": "At Coda I led frontend development for custom domain publishing, which let top users like Snowflake deploy docs beyond Coda URLs, and built the supporting OpenAPI infrastructure. I drove a ~10% lift in affiliate signups with an embeddable CTA, and launched user analytics in the admin panel, increasing engagement with growth metrics by 5%.",
-    "tags": [
-      "coda",
-      "engineering",
-      "frontend"
-    ],
-    "exampleQuestions": [
-      "What did she build at Coda?",
-      "Does she have frontend engineering experience?",
-      "Has she shipped features as a software engineer?"
-    ],
-    "links": []
   },
   {
     "id": "technical-skills",
     "title": "Does she still code?",
     "summary": "Whether she still codes today, and which programming languages and tools she knows.",
-    "body": "Yes, I'm a software engineer who still codes.",
+    "body": "Yes. I still code mainly through our French Friend but I can still navigate my way around a .env file. Also will code for TypeSafe swag.",
     "tags": [
       "skills",
       "engineering"
@@ -185,42 +59,10 @@
     "status": "todo"
   },
   {
-    "id": "act-vs-raise",
-    "title": "How Crystal decides when to act vs. escalate",
-    "summary": "How she decides whether to act on her own or escalate to leadership, including what she does when a project slips or falls behind.",
-    "body": "I'm often doing both. I start with a few questions: Is this a one-way door? How severe is it? Is there a quick fix? Which teams are affected? Will leadership need to get involved if it goes wrong? If leadership needs to be involved, I figure out the minimum decisions they need to make and handle the rest myself. I err on the side of protecting leadership's time. When our Salesforce developer fell two weeks behind on the POC project, I found another developer to help instead of escalating.",
-    "tags": [
-      "judgment",
-      "leadership"
-    ],
-    "exampleQuestions": [
-      "How does she decide when to escalate?",
-      "Can she make decisions without her manager?",
-      "What does she do when a project falls behind?"
-    ],
-    "links": []
-  },
-  {
-    "id": "working-with-people",
-    "title": "The human side of the work",
-    "summary": "How she works with stakeholders, competing priorities and team territory, and what she finds most frustrating and most rewarding about her job.",
-    "body": "As a software engineer most of my problems were solved with more data. The harder problems are the ones with a human variable: people's priorities, territory, and decisions that don't look logical until you see them in the context of someone's goals. It's both the most frustrating and the most rewarding part of my job: figuring out what drives people and using that to drive change.",
-    "tags": [
-      "people",
-      "stakeholders"
-    ],
-    "exampleQuestions": [
-      "How does she handle difficult stakeholders?",
-      "What does she find most rewarding about her job?",
-      "How does she influence people to change?"
-    ],
-    "links": []
-  },
-  {
     "id": "what-shes-looking-for",
     "title": "What kind of team she wants",
     "summary": "The kind of role, company, team and culture she wants next, and why she prefers startups.",
-    "body": "I want a role where I get to do 15 jobs instead of the other way around. I turned down big tech offers out of college to join a startup, and I've stayed at startups because I prefer the ownership you get when there are more problems than people. I'm looking for a small team where experimentation is encouraged as long as you've done your diligence, and mistakes are fine as long as you fix them.",
+    "body": "I want a role where I get to do 15 jobs instead of the other way around. I turned down big tech offers out of college to join a startup, and I've stayed at startups because I prefer the ownership you get when there are more problems than people. I'm looking for a small team where experimentation is encouraged as long as you've done your diligence, and mistakes are fine as long as you fix them. Logistically I'm looking for a role that is 5 days in office and is not a typical 9-5.",
     "tags": [
       "role",
       "culture"
@@ -236,7 +78,7 @@
     "id": "logistics",
     "title": "Location and work style",
     "summary": "Where she is based, relocation, in-office versus remote, and the hours she wants to work.",
-    "body": "I'm based in Chicago and willing to relocate. I want to be in the office 5 days a week, and I'm not looking for a typical 9-5.",
+    "body": "I'm based in Chicago but willing to relocate to San Francisco or New York.",
     "tags": [
       "location",
       "relocation"
@@ -252,7 +94,7 @@
     "id": "education",
     "title": "Education",
     "summary": "Her university degree: what she studied, where and when.",
-    "body": "B.S. in Computer Science from the Georgia Institute of Technology (2017–2021).",
+    "body": "B.S. in Computer Science from Georgia Tech with a concentration in AI.",
     "tags": [
       "education"
     ],
@@ -281,7 +123,7 @@
   {
     "id": "how-this-site-works",
     "title": "How this site works",
-    "summary": "How this website works and how Jev chooses the answers.",
+    "summary": "How this website works: what Jev, the decision model from TypeSafe AI behind it, is, and how it chooses which of her answers to show.",
     "body": "Every answer on this site was written by me. When you ask a question, Jev, a decision model from TypeSafe AI, picks which of my answers fits best and how confident it is. If it isn't confident, it says so instead of guessing. That means this site can't make anything up about me.",
     "tags": [
       "site",
@@ -298,7 +140,7 @@
     "id": "outside-work",
     "title": "Outside of work",
     "summary": "Her hobbies and interests outside of work.",
-    "body": "",
+    "body": "When I'm not working usually I'm outside running in the Chicago snow, reading my Substack recommendations, or in my EMT class. Will marathon train you for TypeSafe swag.",
     "tags": [
       "personal"
     ],
@@ -309,5 +151,25 @@
     ],
     "links": [],
     "status": "todo"
+  },
+  {
+    "id": "favorite-meme",
+    "title": "Crystal's favorite meme",
+    "summary": "Crystal's favorite meme, shown as a picture.",
+    "body": "",
+    "image": {
+      "src": "/images/openRoles.png",
+      "alt": "A careers page titled Open Positions. The first role listed, in San Francisco, is Former NVIDIA CEO."
+    },
+    "tags": [
+      "personal",
+      "fun"
+    ],
+    "exampleQuestions": [
+      "What is her favorite meme?",
+      "Does she have a favorite meme?",
+      "favorite meme"
+    ],
+    "links": []
   }
 ]

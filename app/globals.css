@@ -1,64 +1,421 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light dark;
-  --page: #ffffff;
-  --heading: #000000;
-  --body: #666666;
-  --rule: #e3e3e3;
-  --field: #8a8a8a;
-  --accent: #2079c7;
-  --on-accent: #ffffff;
-}
-
-/* The accent is lightened in dark mode so links keep 4.5:1 contrast. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #121212;
-    --heading: #ffffff;
-    --body: #b4b4b4;
-    --rule: #333333;
-    --field: #808080;
-    --accent: #5aa7e8;
-    --on-accent: #000000;
-  }
-}
-
-@theme inline {
-  --color-page: var(--page);
-  --color-heading: var(--heading);
-  --color-body: var(--body);
-  --color-rule: var(--rule);
-  --color-field: var(--field);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
-  --font-serif: var(--font-merriweather), Georgia, serif;
-  --font-sans: var(--font-open-sans), system-ui, sans-serif;
-}
-
 @layer base {
-  /* Keeps keyboard focus from landing under the sticky footer. */
   html {
-    scroll-padding-bottom: 6rem;
+    /* Otherwise the browser can hold its place and push a new answer off screen. */
+    overflow-anchor: none;
   }
-  body {
-    @apply bg-page font-serif text-body leading-relaxed;
+  button,
+  summary {
+    cursor: pointer;
   }
-  h1,
-  h2,
-  h3 {
-    @apply font-bold text-heading;
+  a {
+    text-underline-offset: 0.18em;
+  }
+  mark {
+    color: inherit;
+  }
+}
+
+html {
+  background: #ff6a3d;
+}
+
+body {
+  --orange: #ff6a3d;
+  --ink: #1a1210;
+  --paper: #fff;
+  --pad: clamp(0.75rem, 2.5vw, 2.25rem);
+  min-height: 100svh;
+  overflow-x: clip;
+  background: radial-gradient(circle, #1a121070 1px, transparent 1.2px) 0 0 / 8px 8px;
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font-plex), monospace;
+
+  ::selection {
+    background: var(--ink);
+    color: var(--orange);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
+  }
+
+  /* The name on the left, links on the right. */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    border-bottom: 2px solid;
+    padding: 0.6rem var(--pad);
+    background: var(--paper);
+    .home-link {
+      font: 400 1.5rem/1 var(--font-pixel), monospace;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      font-weight: 600;
+    }
+    a:hover {
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+    }
+  }
+
+  h1 {
+    margin: clamp(1.25rem, 3vw, 2.25rem) var(--pad) 0;
+    canvas {
+      display: block;
+      width: 100%;
+      font-family: var(--font-arcade);
+      image-rendering: pixelated;
+    }
+  }
+
+  .windows {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 21rem);
+    grid-template-areas: "files prompt pick" "files prompt numbers";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    padding: 0 var(--pad) 3rem;
+  }
+  .window {
+    position: relative;
+    border: 2px solid;
+    background: var(--paper);
+    box-shadow: 6px 6px 0 #1a121055;
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    font: 400 1.45rem/1.25 var(--font-pixel), monospace;
+    cursor: grab;
+    user-select: none;
+    &:active {
+      cursor: grabbing;
+    }
+    /* The stripes fill whatever the title leaves. */
+    &::after {
+      content: "";
+      flex: 1;
+      height: 0.7rem;
+      background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 4px);
+    }
+  }
+  .window-body {
+    margin: 3px;
+    border: 1px solid;
+  }
+  .prompt {
+    z-index: 1;
+    grid-area: prompt;
+    scroll-margin-top: 0.75rem;
+  }
+  .files {
+    grid-area: files;
+    margin-top: 2.5rem;
+  }
+  .pick {
+    grid-area: pick;
+    margin-top: 1.75rem;
+  }
+  .numbers {
+    grid-area: numbers;
+    background: var(--orange);
+  }
+
+  .ask-form {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    &::before {
+      content: ">";
+      font-weight: 600;
+    }
+    /* The whole row shows focus, rather than the input inside it. */
+    &:focus-within {
+      background: #ffe3d8;
+      box-shadow: inset 0 -3px var(--ink);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      padding-block: 0.35rem;
+      outline: none;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+    }
+    input::placeholder {
+      color: #5f524d;
+      opacity: 1;
+    }
+  }
+  .ask-form button,
+  .status-bar button,
+  .status-bar a,
+  .json button {
+    border: 1px solid var(--ink);
+    padding: 0.1rem 0.5rem;
+    text-align: left;
+    &:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+  .ask-form button {
+    padding: 0.4rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    &:hover {
+      background: var(--orange);
+      color: var(--ink);
+    }
+  }
+  .output {
+    min-height: 21rem;
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: radial-gradient(circle, #1a121060 1px, transparent 1.2px) 0 0 / 6px 6px;
+    > span {
+      padding: 0 0.4rem;
+      background: var(--ink);
+      color: var(--paper);
+      font: 400 1.45rem/1.25 var(--font-pixel), monospace;
+    }
+    button,
+    a {
+      background: var(--paper);
+    }
+  }
+
+  .json {
+    counter-reset: line;
+    > div {
+      display: grid;
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      animation: line-in 0.01s calc(var(--line) * 45ms) backwards;
+      counter-increment: line;
+    }
+    > div::before {
+      content: counter(line);
+      border-right: 1px solid;
+      padding-right: 0.6rem;
+      text-align: right;
+      color: #75655f;
+      font-size: 0.8rem;
+      line-height: 1.55rem;
+    }
+    > div > div {
+      padding: 0.1rem 0.9rem 0.1rem calc(0.9rem + var(--depth) * 2ch);
+      overflow-wrap: anywhere;
+    }
+    b {
+      font-weight: 600;
+    }
+    b::before,
+    b::after,
+    .json-text::before,
+    .json-text::after {
+      content: '"';
+    }
+    .json-text:has(h2) {
+      font-weight: 600;
+    }
+    h2,
+    p {
+      display: inline;
+    }
+    .json-photo {
+      display: block;
+      width: 100%;
+      max-width: 34rem;
+      margin: 0.4rem 0 0.2rem;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+    }
+    .json-number {
+      padding-inline: 0.3em;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    a {
+      text-decoration: underline;
+    }
+    button .json-text::before,
+    button .json-text::after {
+      content: "";
+    }
+    button {
+      max-width: calc(100% - 2ch);
+      margin-block: 0.15rem;
+      vertical-align: bottom;
+    }
+  }
+  mark {
+    background: #ffb59b;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .about {
+    max-width: 52rem;
+    margin: 1.75rem var(--pad) 3rem;
+  }
+
+  .files .window-body {
+    padding: 0.5rem 0;
+  }
+  .files summary {
+    padding: 0.15rem 0.75rem;
+    font-weight: 600;
+  }
+  .files li button {
+    width: 100%;
+    padding: 0.15rem 0.75rem 0.15rem 2rem;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    &:hover {
+      background: #ffd0bf;
+    }
+    &[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    > div {
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      padding: 0.4rem;
+    }
+    > div:nth-child(4n) {
+      border-right: 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 40px;
+      margin: 0 auto 0.3rem;
+      border: 1px solid;
+      image-rendering: pixelated;
+    }
+    span {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+    .won {
+      background: var(--orange);
+    }
+  }
+  .pick p {
+    padding: 0.6rem 0.75rem;
+    min-height: 4.4rem;
+    font-size: 0.9rem;
+  }
+
+  .numbers dl > div {
+    padding: 0.6rem 0.75rem;
+    & + div {
+      border-top: 1px solid;
+    }
+  }
+  .numbers-more {
+    display: block;
+    border-top: 1px solid;
+    padding: 0.6rem 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .numbers dt {
+    font: 400 3rem/0.9 var(--font-pixel), monospace;
+  }
+  .numbers dd {
+    font-size: 0.9rem;
+    i {
+      font-style: normal;
+      font-weight: 600;
+    }
   }
 }
 
-@utility link {
-  @apply text-accent underline underline-offset-4 hover:no-underline;
+@media (max-width: 1180px) {
+  body .windows {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    grid-template-areas: "prompt pick" "prompt files" "prompt numbers";
+    grid-template-rows: auto auto 1fr;
+  }
+  body .files {
+    margin-top: 0;
+  }
 }
 
-@utility chip {
-  @apply cursor-pointer rounded-full border border-rule px-4 py-2 text-left font-sans text-sm text-heading hover:border-accent hover:text-accent;
+@media (max-width: 800px) {
+  body {
+    font-size: 0.94rem;
+    .windows {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "prompt" "pick" "files" "numbers";
+      margin-top: 1rem;
+    }
+    .pick {
+      margin-top: 0;
+    }
+    .window-bar {
+      cursor: default;
+    }
+    .json > div {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+    .json > div::before {
+      padding-right: 0.4rem;
+    }
+    .json > div > div {
+      padding-inline: calc(0.6rem + var(--depth) * 1ch) 0.6rem;
+    }
+    .files li button {
+      padding-block: 0.4rem;
+    }
+  }
+}
+
+@keyframes line-in {
+  from {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

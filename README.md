@@ -40,6 +40,14 @@ flowchart TD
 The in-memory rate limit (20 questions a minute per IP) applies per server instance.
 There are no analytics, and questions are not logged.
 
+## Design
+
+A retro desktop. Replies print as JSON, and one square per card is filled in by its real probability.
+
+Each card's short label and emphasized phrases are in
+[`content/highlights.json`](content/highlights.json). The results in the Numbers window are in
+[`components/folders.ts`](components/folders.ts).
+
 ## Add a card
 
 Add an object to `content/cards.json`:
@@ -50,13 +58,14 @@ Add an object to `content/cards.json`:
 | `title`, `body`, `links` | What visitors see. `{CONTACT_EMAIL}` in `body` is filled in. |
 | `summary` | What Jev uses to choose the card. Make it specific and unlike the others. |
 | `tags` | For organizing cards. Not used in routing. |
-| `exampleQuestions` | Test cases for the eval. The first is used for home page chips. |
+| `exampleQuestions` | Test cases for the eval. The first is used for home page suggestions. |
+| `image` | Optional `{ "src": "/images/name.png", "alt": "what it shows" }`. Put the file in `public/images`. A card with an image can have an empty `body`. |
 | `status: "todo"` | Optional. Shows the card in development only, with a badge. |
 
 To leave yourself a reminder that shows in development only, add `{ "card-id": "reminder" }` to
 `content/notes.local.json`. Git ignores that file.
 
-Then run `npm test` and `npm run eval`.
+Finished cards also need an entry in `content/highlights.json`. Then run `npm test` and `npm run eval`.
 
 ## Eval
 

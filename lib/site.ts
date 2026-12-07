@@ -1,7 +1,8 @@
 import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Card, PublicCard } from "./types";
+import { getCard, suggestions, visibleCards } from "./cards";
+import type { Card, PublicCard, SiteProps } from "./types";
 
 /** Optional in development. Required in production, where every dead end points to it. */
 export function getContactEmail(): string | null {
@@ -22,13 +23,28 @@ function readNotes(): Record<string, string> {
 }
 
 /** Drops fields the browser doesn't need and fills in {CONTACT_EMAIL}. */
-export function toPublicCard({ id, title, body, links, status }: Card): PublicCard {
+export function toPublicCard({ id, title, body, links, image, status }: Card): PublicCard {
   const isDev = process.env.NODE_ENV === "development";
   return {
     id,
     title,
     body: body.replace("{CONTACT_EMAIL}", () => getContactEmail() ?? "[CONTACT_EMAIL is not set]"),
     links: links.filter((link) => link.href !== "/resume.pdf" || hasResume()),
+    ...(image && { image }),
     ...(isDev && { status, note: readNotes()[id] }),
   };
 }
+
+/** Everything the home page needs, ready to send to the browser. */
+export function getSiteProps(): SiteProps {
+  return {
+    cards: visibleCards.map(toPublicCard),
+    suggestions,
+    contactEmail: getContactEmail(),
+    intro: firstSentence(getCard("intro").body),
+    hasResume: hasResume(),
+  };
+}
+
+/** The whole text when it has no sentence ending. */
+const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;

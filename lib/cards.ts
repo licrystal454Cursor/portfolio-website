@@ -17,4 +17,7 @@ export function getCard(id: string): Card {
   return card;
 }
 
-export const suggestions = SUGGESTION_CARD_IDS.map((id) => getCard(id).exampleQuestions[0]);
+/** Skips cards that were deleted or are unfinished, so editing cards can't break the page. */
+export const suggestions = SUGGESTION_CARD_IDS.flatMap(
+  (id) => finishedCards.find((card) => card.id === id)?.exampleQuestions[0] ?? [],
+);

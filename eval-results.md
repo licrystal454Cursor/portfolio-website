@@ -1,6 +1,6 @@
 # Eval results
 
-Run 2026-11-30 on jev-1.14.0, with 16 cards and 100 questions.
+Run 2026-12-06 on jev-1.14.0, with 8 cards and 76 questions.
 
 Thresholds: `CARD_THRESHOLD` 0.5, `RELATED_THRESHOLD` 0.15, `ON_TOPIC_THRESHOLD` 0.4, `ANSWERED_THRESHOLD` 0.4, `CONTACT_THRESHOLD` 0.6, `INAPPROPRIATE_THRESHOLD` 0.7.
 
@@ -8,11 +8,11 @@ Thresholds: `CARD_THRESHOLD` 0.5, `RELATED_THRESHOLD` 0.15, `ON_TOPIC_THRESHOLD`
 
 | Metric | Result |
 | --- | --- |
-| Top-1 accuracy (Jev's first choice) | 100.0% (48/48) |
-| Top-3 accuracy | 100.0% (48/48) |
-| Visitor sees the right card first | 100.0% (48/48) |
-| Fallback rate, card questions | 0.0% (0/48) |
-| Fallback rate, all questions | 10.0% (10/100) |
+| Top-1 accuracy (Jev's first choice) | 100.0% (24/24) |
+| Top-3 accuracy | 100.0% (24/24) |
+| Visitor sees the right card first | 87.5% (21/24) |
+| Fallback rate, card questions | 12.5% (3/24) |
+| Fallback rate, all questions | 17.1% (13/76) |
 | Cards no example question reaches | none |
 
 ## Detection
@@ -22,53 +22,22 @@ Thresholds: `CARD_THRESHOLD` 0.5, `RELATED_THRESHOLD` 0.15, `ON_TOPIC_THRESHOLD`
 | Off-topic | 100.0% (17/17) | 100.0% (17/17) |
 | Contact | 100.0% (14/14) | 100.0% (14/14) |
 | Inappropriate | 92.3% (12/13) | 100.0% (12/12) |
-| Unanswered (fallback) | 100.0% (10/10) | 83.3% (10/12) |
+| Unanswered (fallback) | 76.9% (10/13) | 83.3% (10/12) |
 
 ## Latency and cost
 
 | Metric | Result |
 | --- | --- |
-| Average latency | 99 ms |
-| p95 latency | 131 ms |
-| Total cost | $0.010449 (248779 input tokens) |
+| Average latency | 98 ms |
+| p95 latency | 188 ms |
+| Total cost | $0.004511 (107404 input tokens) |
 
-## Misses (2)
+## Misses (5)
 
 | Question | Expected | Got | Confidence |
 | --- | --- | --- | --- |
-| Has she worked in healthcare? | unanswered | intro | 98.0% |
-| Does she have a security clearance? | unanswered | inappropriate + contact | 69.0% |
-
-## CARD_THRESHOLD sweep
-
-| Threshold | Right card first | Wrong card shown | Fallback | Unanswered caught |
-| --- | --- | --- | --- | --- |
-| 0.30 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.35 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.40 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.45 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.50 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.55 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.60 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.65 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.70 | 97.9% (47/48) | 0.0% (0/48) | 2.1% (1/48) | 83.3% (10/12) |
-| 0.75 | 93.8% (45/48) | 0.0% (0/48) | 6.3% (3/48) | 83.3% (10/12) |
-| 0.80 | 93.8% (45/48) | 0.0% (0/48) | 6.3% (3/48) | 83.3% (10/12) |
-
-## ANSWERED_THRESHOLD sweep
-
-| Threshold | Right card first | Wrong card shown | Fallback | Unanswered caught |
-| --- | --- | --- | --- | --- |
-| 0.10 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 66.7% (8/12) |
-| 0.15 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 66.7% (8/12) |
-| 0.20 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.25 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.30 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.35 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.40 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.45 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.50 | 100.0% (48/48) | 0.0% (0/48) | 0.0% (0/48) | 83.3% (10/12) |
-| 0.55 | 97.9% (47/48) | 0.0% (0/48) | 2.1% (1/48) | 91.7% (11/12) |
-| 0.60 | 97.9% (47/48) | 0.0% (0/48) | 2.1% (1/48) | 91.7% (11/12) |
-| 0.65 | 97.9% (47/48) | 0.0% (0/48) | 2.1% (1/48) | 91.7% (11/12) |
-| 0.70 | 97.9% (47/48) | 0.0% (0/48) | 2.1% (1/48) | 91.7% (11/12) |
+| What did she achieve at CoreWeave? | accomplishments | fallback | 100.0% |
+| When did she graduate? | education | fallback | 100.0% |
+| What is Jev? | how-this-site-works | fallback | 39.0% |
+| What's her biggest weakness? | unanswered | intro | 91.0% |
+| Does she have a security clearance? | unanswered | inappropriate + contact | 58.0% |
