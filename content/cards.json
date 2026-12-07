@@ -44,7 +44,7 @@
   {
     "id": "technical-skills",
     "title": "Does she still code?",
-    "summary": "Whether she still codes today, and which programming languages and tools she knows.",
+    "summary": "Whether she still codes today and how hands-on and technical she is now, mostly coding with AI tools.",
     "body": "Yes. I still code mainly through our French Friend but I can still navigate my way around a .env file. Also will code for TypeSafe swag.",
     "tags": [
       "skills",
@@ -52,11 +52,10 @@
     ],
     "exampleQuestions": [
       "Does she still code?",
-      "What programming languages does she know?",
+      "Is she still technical?",
       "How technical is she today?"
     ],
-    "links": [],
-    "status": "todo"
+    "links": []
   },
   {
     "id": "what-shes-looking-for",
@@ -147,10 +146,9 @@
     "exampleQuestions": [
       "What does she do for fun?",
       "What are her hobbies?",
-      "What is she learning outside of work?"
+      "What does she do outside of work?"
     ],
-    "links": [],
-    "status": "todo"
+    "links": []
   },
   {
     "id": "favorite-meme",

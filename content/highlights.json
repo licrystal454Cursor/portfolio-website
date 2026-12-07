@@ -6,5 +6,7 @@
   "education": { "label": "Education", "phrases": ["Georgia Tech"] },
   "contact": { "label": "Contact", "phrases": [] },
   "how-this-site-works": { "label": "This site", "phrases": ["Every answer on this site was written by me", "this site can't make anything up about me"] },
-  "favorite-meme": { "label": "Fave meme", "phrases": [] }
+  "favorite-meme": { "label": "Fave meme", "phrases": [] },
+  "technical-skills": { "label": "Still codes?", "phrases": ["will code for TypeSafe swag"] },
+  "outside-work": { "label": "Outside work", "phrases": ["running in the Chicago snow"] }
 }
